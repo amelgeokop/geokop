@@ -14,7 +14,7 @@ export function WhyUs() {
       <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-2">
         <div className="relative aspect-[4/3] overflow-hidden rounded-2xl">
           <Image
-            src="/images/geo-teren.png"
+            src="/images/bobcat-teren.jpg"
             alt="Ravnanje i priprema terena mini bagerom"
             fill
             className="object-cover"

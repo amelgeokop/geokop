@@ -3,9 +3,10 @@
 import type React from "react"
 
 import { useState, useEffect, useRef, useCallback } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { HardHat, ChevronDown, Menu, Moon, Sun, Phone } from "lucide-react"
+import { ChevronDown, Menu, Moon, Sun, Phone } from "lucide-react"
 import { company, services } from "@/lib/company"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence } from "framer-motion"
@@ -123,13 +124,7 @@ export function Navbar() {
             {/* Logo */}
             <div className="flex items-center">
               <Link href="/" className="flex items-center gap-1.5 sm:gap-2 group">
-                <motion.div
-                  whileHover={{ rotate: 15, scale: 1.1 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                  className="bg-amber-500 text-white p-1.5 sm:p-2 rounded-lg"
-                >
-                  <HardHat className="h-5 w-5 sm:h-6 sm:w-6 md:h-7 md:w-7" />
-                </motion.div>
+                <Image src="/images/geokop-logo.png" alt="" width={56} height={56} className="h-10 w-10 shrink-0 rounded-md lg:h-14 lg:w-14" />
                 <div className="flex flex-col">
                   <motion.span
                     className="text-lg sm:text-xl md:text-2xl font-bold text-foreground leading-none"

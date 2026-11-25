@@ -1,7 +1,7 @@
 import type { Metadata } from "next"
 import Image from "next/image"
 import { Check } from "lucide-react"
-import { services } from "@/lib/company"
+import { company, services } from "@/lib/company"
 import { PageHero } from "@/components/site/page-hero"
 import { ContactCta } from "@/components/site/contact-cta"
 
@@ -17,8 +17,8 @@ export default function ServicesPage() {
       <PageHero
         eyebrow="Usluge"
         title="Sve što vam treba – od iskopa do popločavanja"
-        description="Izvodimo zemljane radove za privatne kuće, dvorišta i gradilišta na području Bihaća i okolice."
-        image="/images/geo-kanali.png"
+        description={company.serviceArea}
+        image="/images/radovi/vodovod.jpg"
       />
       <div className="bg-background py-16 md:py-20">
         <div className="container mx-auto flex flex-col gap-16 px-4 md:gap-24">

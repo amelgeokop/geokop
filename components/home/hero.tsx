@@ -7,11 +7,11 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden bg-gray-950 text-white">
       <Image
-        src="/images/geo-hero.png"
-        alt="Mini bager Geo-Kop tokom iskopa na gradilištu"
+        src="/images/geokop-naslovna.jpg"
+        alt="Geo-Kopov Bobcat E27z na gradilištu uz stambenu zgradu"
         fill
         priority
-        className="object-cover opacity-50"
+        className="object-cover object-[center_58%] opacity-50"
         sizes="100vw"
       />
       <div className="absolute inset-0 bg-gradient-to-r from-gray-950 via-gray-950/75 to-gray-950/20" />
@@ -24,8 +24,9 @@ export function Hero() {
           Iskopi, zemljani radovi i <span className="text-amber-400">uređenje dvorišta</span>
         </h1>
         <p className="mt-6 max-w-2xl text-pretty text-lg leading-relaxed text-gray-300">
-          Geo-Kop iz Bihaća izvodi iskope mini bagerom, iskope temelja, kanale za instalacije, pripremu terena,
-          drenažu i popločavanje betonskim kockama – precizno, pouzdano i u dogovorenom roku.
+          Geo-Kop iz Bihaća izvodi iskope mini bagerom, pripremu i nivelaciju terena, drenažu, odvoz zemlje i šute
+          te popločavanje betonskim kockama. Radove za privatne i poslovne objekte izvodimo precizno i u dogovorenom
+          roku, uz garanciju na stabilnost podloge.
         </p>
         <div className="mt-8 flex flex-wrap gap-3">
           <a

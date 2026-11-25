@@ -1,9 +1,10 @@
 "use client"
 
 import { useEffect, useRef } from "react"
+import Image from "next/image"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { HardHat, ChevronRight, X } from "lucide-react"
+import { ChevronRight, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { AnimatedButton } from "@/components/ui/animated-button"
@@ -83,14 +84,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
             <div className="flex flex-col h-full p-4 sm:p-6">
               <div className="flex items-center justify-between border-b py-3 sm:py-4">
                 <Link href="/" className="flex items-center gap-1.5 sm:gap-2" onClick={onClose}>
-                  <motion.div
-                    initial={{ rotate: -10, scale: 0.9 }}
-                    animate={{ rotate: 0, scale: 1 }}
-                    transition={{ type: "spring", stiffness: 400, damping: 15, delay: 0.1 }}
-                    className="bg-amber-500 text-white p-1 sm:p-1.5 rounded-md"
-                  >
-                    <HardHat className="h-4 w-4 sm:h-5 sm:w-5" />
-                  </motion.div>
+                  <Image src="/images/geokop-logo.png" alt="" width={56} height={56} className="h-12 w-12 shrink-0 rounded-md" />
                   <motion.div
                     initial={{ x: -10, opacity: 0 }}
                     animate={{ x: 0, opacity: 1 }}

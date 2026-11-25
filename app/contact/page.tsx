@@ -1,6 +1,8 @@
+import { SocialLinks } from "@/components/site/social-links"
 import type { Metadata } from "next"
-import { Clock, MapPin, MessageCircle, Phone } from "lucide-react"
+import { MapPin, MessageCircle, Phone } from "lucide-react"
 import { company } from "@/lib/company"
+import { InquiryForm } from "@/components/site/inquiry-form"
 import { PageHero } from "@/components/site/page-hero"
 
 export const metadata: Metadata = {
@@ -21,7 +23,7 @@ export default function ContactPage() {
       <PageHero
         eyebrow="Kontakt"
         title="Zatražite ponudu ili dogovorite radove"
-        description="Javite se telefonom ili porukom – opišite šta vam treba i dogovorićemo izlazak na teren."
+        description="Pošaljite upit za ponudu ili nas kontaktirajte telefonom."
         image="/images/geo-drenaza.png"
       />
       <section className="bg-background py-16 md:py-20">
@@ -45,24 +47,27 @@ export default function ContactPage() {
             ))}
             <div className="flex items-center gap-4 rounded-xl border bg-card p-5">
               <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-muted text-foreground">
-                <Clock className="h-6 w-6" aria-hidden="true" />
+                <MapPin className="h-6 w-6" aria-hidden="true" />
               </span>
               <span>
                 <span className="block text-sm text-muted-foreground">Područje rada</span>
                 <span className="block font-semibold">
-                  {company.area}, ostale lokacije po dogovoru
+                  {company.serviceArea}
                 </span>
               </span>
             </div>
+            <SocialLinks />
           </div>
-          <div className="min-h-[400px] overflow-hidden rounded-2xl border">
+          <InquiryForm />
+          <div className="lg:col-span-2 min-h-[400px] overflow-hidden rounded-2xl border">
             <iframe
               src={company.mapEmbed}
               title="Lokacija Geo-Kop na mapi"
-              className="h-full min-h-[400px] w-full"
+              className="h-[400px] w-full"
               loading="lazy"
               referrerPolicy="no-referrer-when-downgrade"
             />
+            <a href={company.mapHref} target="_blank" rel="noopener noreferrer" className="inline-flex p-4 font-semibold underline">Otvori na Google Kartama</a>
           </div>
         </div>
       </section>

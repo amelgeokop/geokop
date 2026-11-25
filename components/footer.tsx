@@ -1,5 +1,7 @@
+import { SocialLinks } from "@/components/site/social-links"
+import Image from "next/image"
 import Link from "next/link"
-import { HardHat, MapPin, Phone, MessageCircle } from "lucide-react"
+import { MapPin, Phone, MessageCircle } from "lucide-react"
 import { company, services } from "@/lib/company"
 
 export function Footer() {
@@ -9,18 +11,16 @@ export function Footer() {
         <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           <div className="flex flex-col gap-4">
             <Link href="/" className="flex items-center gap-2">
-              <span className="bg-amber-500 text-white p-1.5 rounded-md">
-                <HardHat className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <Image src="/images/geokop-logo.png" alt="" width={56} height={56} className="h-14 w-14 shrink-0 rounded-md" />
               <span className="flex flex-col">
                 <span className="text-lg font-bold text-white">{company.name}</span>
                 <span className="text-xs text-gray-400">{company.tagline}</span>
               </span>
             </Link>
             <p className="text-sm leading-relaxed text-gray-400">
-              Iskopi, zemljani radovi i uređenje dvorišta na području Bihaća i okolice, uz mogućnost dogovora i za
-              druge lokacije.
+              {company.serviceArea}
             </p>
+            <SocialLinks />
           </div>
 
           <div>

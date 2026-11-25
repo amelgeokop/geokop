@@ -1,0 +1,9 @@
+.panel[role="dialog"] {
+  inset: 0;
+  margin: auto;
+  height: fit-content;
+  max-height: calc(100dvh - 1.5rem);
+  overflow-y: auto;
+  transform: none;
+  animation: none;
+}

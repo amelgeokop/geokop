@@ -14,7 +14,6 @@ const values = [
   "Iskopi mini bagerom i na teško pristupačnim mjestima",
   "Poštivanje dogovorenih rokova i cijena",
   "Uredno i čisto gradilište nakon završetka radova",
-  "Rad na području Bihaća, USK-a i po dogovoru šire",
 ]
 
 export default function AboutPage() {
@@ -24,7 +23,7 @@ export default function AboutPage() {
         eyebrow="O nama"
         title="Geo-Kop – iskopi, zemljani radovi i uređenje dvorišta"
         description={company.tagline + " iz Bihaća."}
-        image="/images/geo-temelji.png"
+        image="/images/bobcat-temelji.jpg"
       />
       <section className="bg-background py-16 md:py-20">
         <div className="container mx-auto grid items-center gap-12 px-4 lg:grid-cols-2">
@@ -39,12 +38,12 @@ export default function AboutPage() {
               građevinske radove.
             </p>
             <p>
-              Uz pouzdanu mehanizaciju, precizan rad i odgovoran pristup svakom projektu, cilj nam je pružiti
-              kvalitetnu i efikasnu uslugu prilagođenu potrebama naših klijenata.
+              Dugogodišnje iskustvo stekli smo radom u inostranstvu, gdje smo radili po visokim evropskim
+              standardima gradnje, preciznosti i organizacije gradilišta. To znanje i iste standarde kvaliteta
+              danas primjenjujemo na projektima kod nas, od pripreme terena do završnih radova.
             </p>
             <p>
-              Djelujemo na području Bihaća i okolice, uz mogućnost dogovora za projekte i na drugim lokacijama. Za
-              informacije, ponude i dogovor oko izvođenja radova, kontaktirajte Geo-Kop.
+              {company.serviceArea}
             </p>
             <ul className="mt-4 flex flex-col gap-3 text-foreground">
               {values.map((v) => (
@@ -57,10 +56,10 @@ export default function AboutPage() {
           </div>
           <div className="relative aspect-[4/5] overflow-hidden rounded-2xl">
             <Image
-              src="/images/geo-poplocavanje.png"
-              alt="Popločan prilaz kući betonskim kockama i ivičnjacima"
+              src="/images/radovi/park-residence-sarajevo.jpg"
+              alt="Bijele zgrade Park Residence Sarajevo s popločanim stazama i uređenim vanjskim površinama"
               fill
-              className="object-cover"
+              className="object-cover object-[center_65%]"
               sizes="(min-width: 1024px) 50vw, 100vw"
             />
           </div>

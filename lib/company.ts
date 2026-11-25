@@ -10,9 +10,11 @@ export const company = {
   whatsappHref: "https://wa.me/387603236364",
   viberHref: "viber://chat?number=%2B387603236364",
   daibauHref: "https://www.daibau.ba/izvodjac/geo-kop",
-  mapEmbed: "https://www.google.com/maps?q=Hasan-bega+Bi%C5%A1%C4%87evi%C4%87a,+Biha%C4%87&output=embed",
-  mapHref: "https://www.google.com/maps/search/?api=1&query=Hasan-bega+Bi%C5%A1%C4%87evi%C4%87a+Biha%C4%87",
-  area: "Bihać i Unsko-sanski kanton",
+  mapEmbed: "https://www.google.com/maps?cid=8869037760494499090&output=embed",
+  mapHref: "https://maps.app.goo.gl/emqhvKoRzL6kHKyq9?g_st=ic",
+  area: "Bihać, Cazin i po dogovoru ostatak Bosne i Hercegovine",
+  serviceArea: "Radove izvodimo na području Bihaća, Cazina i po dogovoru u ostatku Bosne i Hercegovine.",
+  email: "geokop26@gmail.com",
 }
 
 export type Service = {
@@ -29,11 +31,16 @@ export const services: Service[] = [
   {
     id: "iskopi",
     title: "Iskopi mini bagerom",
-    short: "Precizni mašinski iskopi i na teško pristupačnim mjestima.",
+    short: "Precizni mašinski iskopi mini bagerom na teško pristupačnim mjestima, uz mogućnost utovara i odvoza viška zemlje i građevinskog materijala.",
     description:
       "Mini bager omogućava brz i precizan rad i tamo gdje veća mehanizacija ne može prići – u dvorištima, uz postojeće objekte i na uskim parcelama.",
-    points: ["Iskopi za priključke i šahte", "Iskopi uz postojeće objekte", "Utovar i odvoz viška zemlje po dogovoru"],
-    image: "/images/geo-hero.png",
+    points: [
+      "Mašinski iskopi mini bagerom za temelje, kanale, drenažu i uređenje okućnica",
+      "Iskopi za priključke i šahte uz postojeće objekte",
+      "Utovar, prijevoz i odvoz zemlje, šute i građevinskog otpada na deponiju",
+      "Dovoz tampona i šljunka po dogovoru",
+    ],
+    image: "/images/bobcat-hero.jpg",
     icon: Shovel,
   },
   {
@@ -43,7 +50,7 @@ export const services: Service[] = [
     description:
       "Izvodimo iskope temelja prema projektu ili dogovoru, uz poštivanje zadanih mjera i dubina, kako bi temelj bio spreman za dalje radove.",
     points: ["Temelji za kuće i garaže", "Temeljne trake i ograde", "Iskop podruma"],
-    image: "/images/geo-temelji.png",
+    image: "/images/bobcat-temelji.jpg",
     icon: Home,
   },
   {
@@ -53,7 +60,7 @@ export const services: Service[] = [
     description:
       "Iskopavamo kanale i rovove za vodovodne, kanalizacione, elektro, telekomunikacijske (optika) i plinske instalacije, te vršimo zatrpavanje nakon polaganja.",
     points: ["Vodovod i kanalizacija", "Elektro i optičke instalacije", "Plinske instalacije i zatrpavanje"],
-    image: "/images/geo-kanali.png",
+    image: "/images/radovi/vodovod.jpg",
     icon: Cable,
   },
   {
@@ -62,8 +69,13 @@ export const services: Service[] = [
     short: "Ravnanje, nasipanje i priprema podloga za gradnju.",
     description:
       "Pripremamo teren za gradnju i završne radove: uklanjanje humusa, nasipanje, ravnanje i nabijanje podloge za betonske ploče, opločnike i druge radove.",
-    points: ["Skidanje humusa i ravnanje", "Nasipanje i nabijanje šljunka", "Priprema podloga za završne radove"],
-    image: "/images/geo-teren.png",
+    points: [
+      "Skidanje humusa i ravnanje terena",
+      "Mašinski iskopi mini bagerom pri pripremi okućnica, temelja i kanala za drenažu",
+      "Prijevoz materijala i odvoz viška zemlje, šute i građevinskog otpada na deponiju",
+      "Dovoz tampona i šljunka po dogovoru, nasipanje i zbijanje podloge",
+    ],
+    image: "/images/bobcat-teren.jpg",
     icon: Mountain,
   },
   {
@@ -93,7 +105,7 @@ export const services: Service[] = [
     description:
       "Od iskopa i ravnanja do pripreme za travnjak i popločavanja – uređujemo dvorišta i okoliš kuća prema vašim željama.",
     points: ["Ravnanje i oblikovanje dvorišta", "Priprema za travnjak", "Uređenje okoliša oko objekta"],
-    image: "/images/geo-dvoriste.png",
+    image: "/images/bobcat-dvoriste.jpg",
     icon: Trees,
   },
 ]
