@@ -5,7 +5,8 @@ import type React from "react"
 import { useState, useEffect, useRef, useCallback } from "react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { HardHat, ChevronDown, Menu, Moon, Sun } from "lucide-react"
+import { HardHat, ChevronDown, Menu, Moon, Sun, Phone } from "lucide-react"
+import { company, services } from "@/lib/company"
 import { useTheme } from "next-themes"
 import { motion, AnimatePresence } from "framer-motion"
 
@@ -136,12 +137,9 @@ export function Navbar() {
                     whileHover={{ scale: 1.03, color: "#F59E0B" }}
                     transition={{ duration: 0.2 }}
                   >
-                    <span className="inline xs:hidden">BM</span>
-                    <span className="hidden xs:inline">BuildMaster</span>
+                    Geo-Kop
                   </motion.span>
-                  <span className="text-[10px] sm:text-xs text-muted-foreground hidden xs:inline">
-                    Construction Excellence
-                  </span>
+                  <span className="text-[10px] sm:text-xs text-muted-foreground">Iskopi i zemljani radovi</span>
                 </div>
               </Link>
             </div>
@@ -151,7 +149,7 @@ export function Navbar() {
               <ul className="flex items-center space-x-0.5 sm:space-x-1 lg:space-x-2">
                 <NavItem
                   href="/"
-                  label="Home"
+                  label="Početna"
                   isActive={pathname === "/"}
                   onHover={() => setHoveredItem("home")}
                   onLeave={() => setHoveredItem(null)}
@@ -159,12 +157,10 @@ export function Navbar() {
                 />
 
                 <DropdownNavItem
-                  label="Services"
+                  label="Usluge"
                   items={[
-                    { href: "/services/residential", label: "Residential Construction" },
-                    { href: "/services/commercial", label: "Commercial Development" },
-                    { href: "/services/industrial", label: "Industrial Facilities" },
-                    { href: "/services/design", label: "Architectural Design" },
+                    { href: "/services", label: "Sve usluge" },
+                    ...services.map((s) => ({ href: `/services#${s.id}`, label: s.title })),
                   ]}
                   pathname={pathname}
                   onHover={() => setHoveredItem("services")}
@@ -174,7 +170,7 @@ export function Navbar() {
 
                 <NavItem
                   href="/projects"
-                  label="Projects"
+                  label="Galerija"
                   isActive={pathname === "/projects"}
                   onHover={() => setHoveredItem("projects")}
                   onLeave={() => setHoveredItem(null)}
@@ -183,7 +179,7 @@ export function Navbar() {
 
                 <NavItem
                   href="/about"
-                  label="About Us"
+                  label="O nama"
                   isActive={pathname === "/about"}
                   onHover={() => setHoveredItem("about")}
                   onLeave={() => setHoveredItem(null)}
@@ -192,7 +188,7 @@ export function Navbar() {
 
                 <NavItem
                   href="/contact"
-                  label="Contact"
+                  label="Kontakt"
                   isActive={pathname === "/contact"}
                   onHover={() => setHoveredItem("contact")}
                   onLeave={() => setHoveredItem(null)}
@@ -203,16 +199,16 @@ export function Navbar() {
 
             {/* Desktop Right Side */}
             <div className="hidden md:flex items-center gap-2 lg:gap-4">
-              <Link href="/contact#quote-form">
+              <a href={company.phoneHref}>
                 <AnimatedButton
                   className="bg-amber-600 hover:bg-amber-700 text-white font-medium text-sm sm:text-base h-9 sm:h-10 transition-all duration-300 shadow-md hover:shadow-lg"
                   hoverEffect="lift"
                   iconAnimation={true}
                 >
-                  Get a Quote
-                  <ChevronDown className="ml-1 h-3 w-3 sm:h-4 sm:w-4" />
+                  <Phone className="mr-2 h-4 w-4" aria-hidden="true" />
+                  {company.phoneDisplay}
                 </AnimatedButton>
-              </Link>
+              </a>
 
               {/* Theme toggle button */}
               {mounted && (
@@ -226,7 +222,7 @@ export function Navbar() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    aria-label="Toggle theme"
+                    aria-label="Promijeni temu"
                     className="h-7 w-7 sm:h-8 sm:w-8 rounded-full"
                     type="button"
                   >
@@ -263,7 +259,7 @@ export function Navbar() {
                     variant="ghost"
                     size="icon"
                     onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
-                    aria-label="Toggle theme"
+                    aria-label="Promijeni temu"
                     className="h-8 w-8 sm:h-9 sm:w-9"
                     type="button"
                   >
@@ -293,7 +289,7 @@ export function Navbar() {
                 className="h-8 w-8 sm:h-9 sm:w-9 bg-amber-50 dark:bg-amber-900/20"
                 onClick={toggleMobileMenu}
                 aria-expanded={mobileMenuOpen}
-                aria-label="Toggle menu"
+                aria-label="Otvori meni"
                 type="button"
               >
                 <Menu className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 dark:text-amber-400" />

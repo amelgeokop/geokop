@@ -7,6 +7,7 @@ import { HardHat, ChevronRight, X } from "lucide-react"
 import { motion, AnimatePresence } from "framer-motion"
 import { Button } from "@/components/ui/button"
 import { AnimatedButton } from "@/components/ui/animated-button"
+import { company, services } from "@/lib/company"
 
 interface MobileMenuProps {
   isOpen: boolean
@@ -96,8 +97,8 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     transition={{ type: "spring", stiffness: 300, damping: 20, delay: 0.2 }}
                     className="flex flex-col"
                   >
-                    <span className="text-base sm:text-lg font-bold">BuildMaster</span>
-                    <span className="text-[10px] sm:text-xs text-muted-foreground">Construction Excellence</span>
+                    <span className="text-base sm:text-lg font-bold">Geo-Kop</span>
+                    <span className="text-[10px] sm:text-xs text-muted-foreground">Iskopi i zemljani radovi</span>
                   </motion.div>
                 </Link>
                 <Button
@@ -108,12 +109,12 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   type="button"
                 >
                   <X className="h-4 w-4 sm:h-5 sm:w-5 text-amber-600 dark:text-amber-400" />
-                  <span className="sr-only">Close menu</span>
+                  <span className="sr-only">Zatvori meni</span>
                 </Button>
               </div>
 
               <nav className="flex flex-col gap-4 sm:gap-6 py-6 sm:py-8">
-                <MobileNavItem href="/" label="Home" isActive={pathname === "/"} onClick={onClose} delay={0.1} />
+                <MobileNavItem href="/" label="Početna" isActive={pathname === "/"} onClick={onClose} delay={0.1} />
 
                 <motion.div
                   initial={{ opacity: 0, y: 20 }}
@@ -133,7 +134,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     transition={{ delay: 0.3 }}
                     className="text-lg font-medium text-center"
                   >
-                    Services
+                    Usluge
                   </motion.p>
                   <motion.div
                     className="space-y-3"
@@ -142,35 +143,26 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     transition={{ delay: 0.4, staggerChildren: 0.1 }}
                   >
                     <MobileSubNavItem
-                      href="/services/residential"
-                      label="Residential Construction"
-                      isActive={pathname === "/services/residential"}
+                      href="/services"
+                      label="Sve usluge"
+                      isActive={pathname === "/services"}
                       onClick={onClose}
                     />
-                    <MobileSubNavItem
-                      href="/services/commercial"
-                      label="Commercial Development"
-                      isActive={pathname === "/services/commercial"}
-                      onClick={onClose}
-                    />
-                    <MobileSubNavItem
-                      href="/services/industrial"
-                      label="Industrial Facilities"
-                      isActive={pathname === "/services/industrial"}
-                      onClick={onClose}
-                    />
-                    <MobileSubNavItem
-                      href="/services/design"
-                      label="Architectural Design"
-                      isActive={pathname === "/services/design"}
-                      onClick={onClose}
-                    />
+                    {services.map((s) => (
+                      <MobileSubNavItem
+                        key={s.id}
+                        href={`/services#${s.id}`}
+                        label={s.title}
+                        isActive={false}
+                        onClick={onClose}
+                      />
+                    ))}
                   </motion.div>
                 </motion.div>
 
                 <MobileNavItem
                   href="/projects"
-                  label="Projects"
+                  label="Galerija"
                   isActive={pathname === "/projects"}
                   onClick={onClose}
                   delay={0.3}
@@ -178,7 +170,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
                 <MobileNavItem
                   href="/about"
-                  label="About Us"
+                  label="O nama"
                   isActive={pathname === "/about"}
                   onClick={onClose}
                   delay={0.4}
@@ -186,7 +178,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
 
                 <MobileNavItem
                   href="/contact"
-                  label="Contact"
+                  label="Kontakt"
                   isActive={pathname === "/contact"}
                   onClick={onClose}
                   delay={0.5}
@@ -205,7 +197,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                   mass: 0.8,
                 }}
               >
-                <Link href="/contact#quote-form" onClick={onClose}>
+                <a href={company.phoneHref} onClick={onClose}>
                   <motion.div
                     whileHover={{ scale: 1.02 }}
                     whileTap={{ scale: 0.98 }}
@@ -216,11 +208,11 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                       hoverEffect="shine"
                       iconAnimation={true}
                     >
-                      Get a Free Quote
+                      Pozovite: {company.phoneDisplay}
                       <ChevronRight className="ml-1 h-3 w-3 sm:h-4 sm:w-4" />
                     </AnimatedButton>
                   </motion.div>
-                </Link>
+                </a>
               </motion.div>
             </div>
           </motion.div>

@@ -1,0 +1,99 @@
+import { Cable, Droplets, Home, LayoutGrid, Mountain, Shovel, Trees, type LucideIcon } from "lucide-react"
+
+export const company = {
+  name: "Geo-Kop",
+  tagline: "Mašinski iskopi i zemljani radovi",
+  city: "Bihać",
+  address: "Hasan-bega Bišćevića, 77000 Bihać",
+  phoneDisplay: "060 32 36 364",
+  phoneHref: "tel:+387603236364",
+  whatsappHref: "https://wa.me/387603236364",
+  viberHref: "viber://chat?number=%2B387603236364",
+  daibauHref: "https://www.daibau.ba/izvodjac/geo-kop",
+  mapEmbed: "https://www.google.com/maps?q=Hasan-bega+Bi%C5%A1%C4%87evi%C4%87a,+Biha%C4%87&output=embed",
+  mapHref: "https://www.google.com/maps/search/?api=1&query=Hasan-bega+Bi%C5%A1%C4%87evi%C4%87a+Biha%C4%87",
+  area: "Bihać i Unsko-sanski kanton",
+}
+
+export type Service = {
+  id: string
+  title: string
+  short: string
+  description: string
+  points: string[]
+  image: string
+  icon: LucideIcon
+}
+
+export const services: Service[] = [
+  {
+    id: "iskopi",
+    title: "Iskopi mini bagerom",
+    short: "Precizni mašinski iskopi i na teško pristupačnim mjestima.",
+    description:
+      "Mini bager omogućava brz i precizan rad i tamo gdje veća mehanizacija ne može prići – u dvorištima, uz postojeće objekte i na uskim parcelama.",
+    points: ["Iskopi za priključke i šahte", "Iskopi uz postojeće objekte", "Utovar i odvoz viška zemlje po dogovoru"],
+    image: "/images/geo-hero.png",
+    icon: Shovel,
+  },
+  {
+    id: "temelji",
+    title: "Iskop temelja",
+    short: "Iskopi temelja za kuće, garaže, pomoćne objekte i ograde.",
+    description:
+      "Izvodimo iskope temelja prema projektu ili dogovoru, uz poštivanje zadanih mjera i dubina, kako bi temelj bio spreman za dalje radove.",
+    points: ["Temelji za kuće i garaže", "Temeljne trake i ograde", "Iskop podruma"],
+    image: "/images/geo-temelji.png",
+    icon: Home,
+  },
+  {
+    id: "kanali",
+    title: "Kanali i rovovi za instalacije",
+    short: "Kanali za vodu, kanalizaciju, struju, optiku i gas.",
+    description:
+      "Iskopavamo kanale i rovove za vodovodne, kanalizacione, elektro, telekomunikacijske (optika) i plinske instalacije, te vršimo zatrpavanje nakon polaganja.",
+    points: ["Vodovod i kanalizacija", "Elektro i optičke instalacije", "Plinske instalacije i zatrpavanje"],
+    image: "/images/geo-kanali.png",
+    icon: Cable,
+  },
+  {
+    id: "teren",
+    title: "Priprema i ravnanje terena",
+    short: "Ravnanje, nasipanje i priprema podloga za gradnju.",
+    description:
+      "Pripremamo teren za gradnju i završne radove: uklanjanje humusa, nasipanje, ravnanje i nabijanje podloge za betonske ploče, opločnike i druge radove.",
+    points: ["Skidanje humusa i ravnanje", "Nasipanje i nabijanje šljunka", "Priprema podloga za završne radove"],
+    image: "/images/geo-teren.png",
+    icon: Mountain,
+  },
+  {
+    id: "drenaza",
+    title: "Drenaža",
+    short: "Odvodnja vode oko objekata i na zemljištu.",
+    description:
+      "Izvodimo drenažne sisteme oko temelja i na parcelama kako bismo zaštitili objekat od vlage i spriječili zadržavanje vode na terenu.",
+    points: ["Drenaža oko temelja", "Odvodnja oborinskih voda", "Drenažne cijevi, geotekstil i šljunak"],
+    image: "/images/geo-drenaza.png",
+    icon: Droplets,
+  },
+  {
+    id: "poplocavanje",
+    title: "Popločavanje i ivičnjaci",
+    short: "Betonske kocke, ivičnjaci i priprema podloge.",
+    description:
+      "Nudimo popločavanje betonskim kockama (behaton), postavljanje ivičnjaka i kompletnu pripremu podloge za prilaze, staze, parkinge i terase.",
+    points: ["Popločavanje betonskim kockama", "Postavljanje ivičnjaka", "Prilazi, staze, parking i terase"],
+    image: "/images/geo-poplocavanje.png",
+    icon: LayoutGrid,
+  },
+  {
+    id: "dvoriste",
+    title: "Uređenje dvorišta",
+    short: "Kompletno uređenje dvorišta i okoliša.",
+    description:
+      "Od iskopa i ravnanja do pripreme za travnjak i popločavanja – uređujemo dvorišta i okoliš kuća prema vašim željama.",
+    points: ["Ravnanje i oblikovanje dvorišta", "Priprema za travnjak", "Uređenje okoliša oko objekta"],
+    image: "/images/geo-dvoriste.png",
+    icon: Trees,
+  },
+]

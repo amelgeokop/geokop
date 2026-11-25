@@ -34,7 +34,7 @@ export default function ClientLayout({
   const pathname = usePathname()
 
   return (
-    <html lang="en" className={`${montserrat.variable} ${poppins.variable}`} suppressHydrationWarning>
+    <html lang="bs" className={`${montserrat.variable} ${poppins.variable}`} suppressHydrationWarning>
       <body className={`${poppins.className} antialiased`}>
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem disableTransitionOnChange>
           <div className="flex min-h-screen flex-col">
