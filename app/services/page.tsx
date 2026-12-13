@@ -1,5 +1,6 @@
 import type { Metadata } from "next"
 import Image from "next/image"
+import Link from "next/link"
 import { Check } from "lucide-react"
 import { company, services } from "@/lib/company"
 import { PageHero } from "@/components/site/page-hero"
@@ -43,6 +44,9 @@ export default function ServicesPage() {
                     </li>
                   ))}
                 </ul>
+                <Link href={`/services/${s.id}`} className="mt-6 inline-block font-semibold text-amber-700 underline hover:text-amber-600">
+                  Saznajte više o usluzi →
+                </Link>
               </div>
             </section>
           ))}

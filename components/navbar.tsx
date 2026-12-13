@@ -155,7 +155,7 @@ export function Navbar() {
                   label="Usluge"
                   items={[
                     { href: "/services", label: "Sve usluge" },
-                    ...services.map((s) => ({ href: `/services#${s.id}`, label: s.title })),
+                    ...services.map((s) => ({ href: `/services/${s.id}`, label: s.title })),
                   ]}
                   pathname={pathname}
                   onHover={() => setHoveredItem("services")}

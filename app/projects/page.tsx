@@ -59,7 +59,7 @@ export default function ProjectsPage() {
           <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {projects.map((project) => (
               <li key={project.image}>
-                <Link href={`/services#${project.service}`} className="group block overflow-hidden rounded-xl border bg-card">
+                <Link href={`/services/${project.service}`} className="group block overflow-hidden rounded-xl border bg-card">
                   <div className="relative aspect-[4/3] overflow-hidden">
                     <Image
                       src={`/images/radovi/${project.image}.jpg`}

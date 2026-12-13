@@ -145,7 +145,7 @@ export function MobileMenu({ isOpen, onClose }: MobileMenuProps) {
                     {services.map((s) => (
                       <MobileSubNavItem
                         key={s.id}
-                        href={`/services#${s.id}`}
+                        href={`/services/${s.id}`}
                         label={s.title}
                         isActive={false}
                         onClick={onClose}

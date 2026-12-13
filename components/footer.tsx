@@ -28,7 +28,7 @@ export function Footer() {
             <ul className="flex flex-col gap-2 text-sm">
               {services.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/services#${s.id}`} className="hover:text-amber-400 transition-colors">
+                  <Link href={`/services/${s.id}`} className="hover:text-amber-400 transition-colors">
                     {s.title}
                   </Link>
                 </li>
