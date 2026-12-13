@@ -2,7 +2,7 @@
 
 import React from "react"
 
-import { motion } from "framer-motion"
+import { motion, type TargetAndTransition } from "framer-motion"
 import { useReducedMotion } from "framer-motion"
 import { cn } from "@/lib/utils"
 import { Button, type ButtonProps } from "@/components/ui/button"
@@ -96,7 +96,7 @@ export function AnimatedButton({
   }
 
   return (
-    <motion.div whileHover={getHoverAnimation()} whileTap={{ scale: tapScale }} className="inline-block">
+    <motion.div whileHover={getHoverAnimation() as TargetAndTransition} whileTap={{ scale: tapScale }} className="inline-block">
       <Button className={cn("text-white", className)} {...props}>
         {processChildren()}
       </Button>

@@ -3,9 +3,11 @@ import Image from "next/image"
 import { Check } from "lucide-react"
 import { company, services } from "@/lib/company"
 import { PageHero } from "@/components/site/page-hero"
+import { Faq } from "@/components/site/faq"
 import { ContactCta } from "@/components/site/contact-cta"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/services" },
   title: "Usluge",
   description:
     "Iskopi mini bagerom, iskop temelja, kanali za vodu, struju, optiku i gas, priprema terena, drenaža, popločavanje i uređenje dvorišta u Bihaću.",
@@ -46,6 +48,7 @@ export default function ServicesPage() {
           ))}
         </div>
       </div>
+      <Faq />
       <ContactCta />
     </>
   )

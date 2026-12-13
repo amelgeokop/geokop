@@ -6,6 +6,7 @@ import { InquiryForm } from "@/components/site/inquiry-form"
 import { PageHero } from "@/components/site/page-hero"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Kontakt",
   description: `Kontaktirajte Geo-Kop Bihać za ponudu i dogovor: ${company.phoneDisplay}, ${company.address}.`,
 }

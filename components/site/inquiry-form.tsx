@@ -30,7 +30,7 @@ export function InquiryForm() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(Object.fromEntries(new FormData(form))),
       })
-      const { message } = await response.json()
+      const { message } = await response.json().catch(() => ({ message: "Slanje trenutno nije dostupno. Pokušajte ponovo ili nam pišite e-mailom." }))
       setFeedback({ error: !response.ok, message })
       if (response.ok) form.reset()
     } catch {
@@ -48,7 +48,7 @@ export function InquiryForm() {
         {fields.map(({ name, label, autoComplete, maxLength }) => (
           <div key={name} className="space-y-2">
             <label htmlFor={`inquiry-${name}`} className="block text-sm font-medium">{label}</label>
-            <Input id={`inquiry-${name}`} name={name} type={name === "phone" ? "tel" : "text"} autoComplete={autoComplete} maxLength={maxLength} required />
+            <Input id={`inquiry-${name}`} name={name} inputMode={name === "phone" ? "tel" : undefined} type={name === "phone" ? "tel" : "text"} autoComplete={autoComplete} maxLength={maxLength} required />
           </div>
         ))}
         <div className="space-y-2">
@@ -65,7 +65,16 @@ export function InquiryForm() {
         {feedback && (
           <p role={feedback.error ? "alert" : "status"} className="text-sm">
             {feedback.message}
-            {feedback.error && <> <a className="underline" href={`mailto:${company.email}`}>{company.email}</a></>}
+            {feedback.error && (
+              <>
+                {" "}
+                <a className="underline" href={`mailto:${company.email}`}>{company.email}</a>
+                {" · "}
+                <a className="underline" href={company.whatsappHref} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+                {" · "}
+                <a className="underline" href={company.phoneHref}>{company.phoneDisplay}</a>
+              </>
+            )}
           </p>
         )}
       </form>
