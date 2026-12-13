@@ -8,7 +8,7 @@
     "@types/react-dom": "latest",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "framer-motion": "^10.16.4",
+    "framer-motion": "^12.43.0",
     "lucide-react": "^0.454.0",
     "next": "^16.4.6",
     "next-themes": "latest",

@@ -2,6 +2,8 @@ import { company } from "@/lib/company"
 import { Hero } from "@/components/home/hero"
 import { ServicesGrid } from "@/components/home/services-grid"
 import { WhyUs } from "@/components/home/why-us"
+import { ServiceAreas } from "@/components/site/service-areas"
+import { Faq } from "@/components/site/faq"
 import { ContactCta } from "@/components/site/contact-cta"
 
 export default function HomePage() {
@@ -20,6 +22,8 @@ export default function HomePage() {
           </a>
         </div>
       </section>
+      <ServiceAreas />
+      <Faq />
       <ContactCta />
     </>
   )

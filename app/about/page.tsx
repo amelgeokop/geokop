@@ -6,6 +6,7 @@ import { PageHero } from "@/components/site/page-hero"
 import { ContactCta } from "@/components/site/contact-cta"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/about" },
   title: "O nama",
   description: "Geo-Kop iz Bihaća – iskopi, zemljani radovi i uređenje dvorišta uz pouzdanu mehanizaciju i odgovoran pristup.",
 }

@@ -109,3 +109,41 @@ export const services: Service[] = [
     icon: Trees,
   },
 ]
+
+export const siteUrl = "https://www.geo-kop.com"
+
+export const serviceAreas = [
+  "Bihać",
+  "Cazin",
+  "Velika Kladuša",
+  "Bosanska Krupa",
+  "Bužim",
+  "Sanski Most",
+  "Ključ",
+  "Bosanski Petrovac",
+  "Krupa na Uni",
+  "Drvar",
+]
+
+export const faqs = [
+  {
+    q: "Na kojem području izvodite iskope i zemljane radove?",
+    a: "Radimo u Unsko-sanskom kantonu: Bihać, Cazin, Velika Kladuša, Bosanska Krupa, Bužim, Sanski Most, Ključ i okolna mjesta, a po dogovoru i u ostatku Bosne i Hercegovine.",
+  },
+  {
+    q: "Koliko košta iskop mini bagerom?",
+    a: "Cijena ovisi o vrsti i obimu radova, dubini iskopa, pristupu parceli i odvozu zemlje. Pozovite nas na 060 32 36 364 ili pošaljite upit, a procjenu radova dajemo besplatno.",
+  },
+  {
+    q: "Radite li iskop za temelje, kanalizaciju, vodovod i struju?",
+    a: "Da. Izvodimo iskope temelja, kanale za vodu, kanalizaciju, struju, optiku i plin te zatrpavanje nakon polaganja instalacija.",
+  },
+  {
+    q: "Možete li odvesti višak zemlje i šute?",
+    a: "Da, nudimo utovar, prijevoz i odvoz zemlje, šute i građevinskog otpada, kao i dovoz tampona i šljunka po dogovoru.",
+  },
+  {
+    q: "Radite li popločavanje betonskim kockama i uređenje dvorišta?",
+    a: "Da. Radimo pripremu podloge, popločavanje behatonom, postavljanje ivičnjaka, drenažu i kompletno uređenje dvorišta.",
+  },
+]

@@ -9,7 +9,7 @@ import { usePathname } from "next/navigation"
 import { ChevronDown, Menu, Moon, Sun, Phone } from "lucide-react"
 import { company, services } from "@/lib/company"
 import { useTheme } from "next-themes"
-import { motion, AnimatePresence } from "framer-motion"
+import { motion, AnimatePresence, type Variants, type TargetAndTransition } from "framer-motion"
 
 import { Button } from "@/components/ui/button"
 import { AnimatedButton } from "@/components/ui/animated-button"
@@ -117,7 +117,7 @@ export function Navbar() {
         } safe-top`}
         initial="visible"
         animate={shouldShowNavbar ? "visible" : "hidden"}
-        variants={navVariants}
+        variants={navVariants as Variants}
       >
         <div className="container mx-auto px-3 sm:px-4 lg:px-6 xl:px-8 max-w-[1920px]">
           <div className="flex h-14 sm:h-16 md:h-18 lg:h-20 items-center justify-between">

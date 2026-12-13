@@ -6,6 +6,7 @@ import { PageHero } from "@/components/site/page-hero"
 import { ContactCta } from "@/components/site/contact-cta"
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/projects" },
   title: "Galerija radova",
   description: "Pogledajte vrste radova koje Geo-Kop izvodi: iskopi, kanali, temelji, drenaža, popločavanje i uređenje dvorišta.",
 }

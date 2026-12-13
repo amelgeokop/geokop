@@ -1,10 +1,10 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  typescript: {
-    ignoreBuildErrors: true,
-  },
-  images: {
-    unoptimized: true,
+  poweredByHeader: false,
+  compress: true,
+  images: { formats: ["image/avif", "image/webp"], minimumCacheTTL: 31536000 },
+  async redirects() {
+    return [{ source: "/:path*", has: [{ type: "host", value: "geo-kop.com" }], destination: "https://www.geo-kop.com/:path*", permanent: true }]
   },
 }
 
