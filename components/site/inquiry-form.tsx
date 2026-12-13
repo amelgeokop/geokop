@@ -6,6 +6,8 @@ import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import { company } from "@/lib/company"
 
+const WEB3FORMS_KEY = "b74f8477-9ad1-42f1-acdf-b47d9b5688a2" // public key, safe for client code
+
 const fields = [
   { name: "name", label: "Ime i prezime / Naziv firme", autoComplete: "name", maxLength: 120 },
   { name: "phone", label: "Broj telefona", autoComplete: "tel", maxLength: 40 },
@@ -24,15 +26,53 @@ export function InquiryForm() {
     setPending(true)
     setFeedback(null)
 
+    const data = Object.fromEntries(new FormData(form)) as Record<string, string>
+    const sentMessage = "Upit je poslan. Javit ćemo vam se na navedeni broj telefona."
+    const failMessage = "Slanje trenutno nije dostupno. Pokušajte ponovo ili nam pišite e-mailom."
+
     try {
-      const response = await fetch("/api/inquiry", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(Object.fromEntries(new FormData(form))),
-      })
-      const { message } = await response.json().catch(() => ({ message: "Slanje trenutno nije dostupno. Pokušajte ponovo ili nam pišite e-mailom." }))
-      setFeedback({ error: !response.ok, message })
-      if (response.ok) form.reset()
+      if (data.website) {
+        setFeedback({ error: false, message: sentMessage })
+        form.reset()
+        return
+      }
+
+      // Primary: Web3Forms (public key, delivers to the company inbox). Fallback: own API route.
+      let ok = false
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: WEB3FORMS_KEY,
+            subject: "Novi upit za ponudu – Geo-Kop",
+            from_name: data.name,
+            name: data.name,
+            phone: data.phone,
+            location: data.location,
+            message: data.description,
+          }),
+        })
+        const json = await res.json().catch(() => ({}))
+        ok = res.ok && json.success === true
+      } catch {
+        ok = false
+      }
+
+      if (!ok) {
+        const res = await fetch("/api/inquiry", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        })
+        const json = await res.json().catch(() => ({ message: failMessage }))
+        setFeedback({ error: !res.ok, message: json.message })
+        if (res.ok) form.reset()
+        return
+      }
+
+      setFeedback({ error: false, message: sentMessage })
+      form.reset()
     } catch {
       setFeedback({ error: true, message: "Slanje trenutno nije dostupno. Pokušajte ponovo ili nam pišite e-mailom." })
     } finally {
