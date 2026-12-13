@@ -1,4 +1,4 @@
-import { company } from "@/lib/company"
+import { company, siteUrl } from "@/lib/company"
 
 const unavailable = "Slanje trenutno nije dostupno. Pokušajte ponovo ili nam pišite e-mailom."
 const sent = "Upit je poslan. Javit ćemo vam se na navedeni broj telefona."
@@ -52,11 +52,15 @@ export async function POST(request: Request) {
           })
         : await fetch(`https://formsubmit.co/ajax/${company.email}`, {
             method: "POST",
-            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            headers: { "Content-Type": "application/json", Accept: "application/json", Origin: siteUrl, Referer: `${siteUrl}/contact` },
             body: JSON.stringify({ _subject: subject, _template: "table", _captcha: "false", name, phone, location, description }),
             signal: AbortSignal.timeout(10_000),
           })
-    if (response.ok) return Response.json({ message: sent })
+    if (response.ok) {
+      const result = apiKey && from ? { success: true } : await response.json().catch(() => ({ success: false }))
+      if (result.success === true || result.success === "true") return Response.json({ message: sent })
+      console.error("Inquiry provider rejected submission", JSON.stringify(result).slice(0, 200))
+    }
     console.error("Inquiry email provider returned", response.status)
   } catch {
     console.error("Inquiry email provider request failed")
